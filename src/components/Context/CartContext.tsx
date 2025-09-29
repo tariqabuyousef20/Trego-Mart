@@ -1,6 +1,6 @@
 "use client"
 import { CartResponse } from "@/interfaces";
-import { createContext, ReactNode, useEffect, useState } from "react";
+import { createContext, ReactNode, useEffect, useState, useCallback } from "react";
 import { useSession } from "next-auth/react";
 
 export const CartContext = createContext<{
@@ -26,13 +26,12 @@ export const CartContext = createContext<{
 export default function CartContextProvider({ children }: { children: ReactNode }) {
     const [cartData, setCartData] = useState<CartResponse | null>(null)
     const [isLoading, setIsLoading] = useState<boolean>(true)
-    const [userId, setUserId] = useState<string>('')
-    const { data: session, status } = useSession()
+    const { status } = useSession()
 
 
 
 
-    async function getCart() {
+    const getCart = useCallback(async () => {
         // Only fetch cart if user is authenticated
         if (status !== 'authenticated') {
             setCartData(null);
@@ -66,7 +65,7 @@ export default function CartContextProvider({ children }: { children: ReactNode 
         } finally {
             setIsLoading(false);
         }
-    }
+    }, [status])
     const removeFromCart = async (productId: string) => {
         // Don't set global loading for item removal
         try {
@@ -118,7 +117,7 @@ export default function CartContextProvider({ children }: { children: ReactNode 
 
     useEffect(() => {
         getCart();
-    }, [status]) // Re-run when authentication status changes
+    }, [status, getCart]) // Re-run when authentication status changes
 
     return <>
         <CartContext.Provider value={{

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card } from '@/components/ui/card'
-import { Mail, ArrowLeft, CheckCircle } from 'lucide-react'
+import { Mail, ArrowLeft } from 'lucide-react'
 import Link from 'next/link'
 
 export default function ForgetPassword() {
@@ -49,7 +49,7 @@ export default function ForgetPassword() {
             } else {
                 setError(data.message || 'An error occurred, please try again')
             }
-        } catch (error) {
+        } catch {
             setError('Connection error occurred')
         } finally {
             setIsLoading(false)
@@ -90,7 +90,7 @@ export default function ForgetPassword() {
             } else {
                 setError(data.message || 'Invalid reset code')
             }
-        } catch (error) {
+        } catch {
             setError('Connection error occurred')
         } finally {
             setIsLoading(false)

@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import SplitText from "@/components/ui/split-text";
-import { BackgroundBeamsWithCollision } from "@/components/ui/shadcn-io/background-beams-with-collision";
 import CategorySlider from "@/components/categorySlider/page";
 
 export default function Home() {

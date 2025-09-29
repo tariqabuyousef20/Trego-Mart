@@ -42,7 +42,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
             // Only access localStorage on client-side
             if (typeof window !== 'undefined') {
                 // Use user-specific key - this ensures complete isolation between users
-                const userStorageKey = `userData_${session?.user?.email || session?.user?.id || 'default'}`
+                const userStorageKey = `userData_${session?.user?.email || (session?.user as { id?: string })?.id || 'default'}`
                 const cachedUserData = localStorage.getItem(userStorageKey)
                 console.log('=== UserContext Debug ===')
                 console.log('Checking cached data for key:', userStorageKey)
@@ -61,7 +61,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 // PRIORITY 1: Check for session updates first (but only for current user)
                 const sessionUpdate = getSessionUpdate()
                 if (sessionUpdate && sessionUpdate.email === session?.user?.email) {
-                    const { _lastSessionUpdate, ...cleanSessionUpdate } = sessionUpdate
+                    const { _lastSessionUpdate: _, ...cleanSessionUpdate } = sessionUpdate
                     setUserData(cleanSessionUpdate)
                     hasCachedData = true
                 } else if (cachedUserData && session?.user) {
@@ -75,7 +75,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
 
                             if (isRecent) {
                                 // Clean the data by removing metadata before setting
-                                const { _lastUpdated, _source, ...cleanData } = parsedData
+                                const { _lastUpdated: _, _source: __, ...cleanData } = parsedData
                                 setUserData(cleanData)
                                 hasCachedData = true
                                 console.log('✅ Using cached user data:', cleanData)
@@ -89,7 +89,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 }
             }
 
-            const token = (session as any)?.token || session?.accessToken
+            const token = (session as { token?: string })?.token
             if (token) {
                 try {
                     const response = await fetch('https://ecommerce.routemisr.com/api/v1/users/getMe', {
@@ -106,7 +106,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
                             console.log('🔄 Fetching fresh data from API:', data.data)
                             setUserData(data.data)
                             if (typeof window !== 'undefined') {
-                                const userStorageKey = `userData_${session?.user?.email || session?.user?.id || 'default'}`
+                                const userStorageKey = `userData_${session?.user?.email || (session?.user as { id?: string })?.id || 'default'}`
                                 const dataWithTimestamp = {
                                     ...data.data,
                                     _lastUpdated: Date.now(),
@@ -121,38 +121,38 @@ export function UserProvider({ children }: { children: ReactNode }) {
                     } else {
                         if (session?.user) {
                             const fallbackData = {
-                                _id: session.user.email || session.user.id || 'temp-id',
+                                _id: session.user.email || (session.user as { id?: string }).id || 'temp-id',
                                 name: session.user.name || '',
                                 email: session.user.email || '',
                                 phone: '',
-                                id: session.user.email || session.user.id || 'temp-id',
+                                id: session.user.email || (session.user as { id?: string }).id || 'temp-id',
                                 role: session.user.role || 'user'
                             }
 
                             if (!hasCachedData) {
                                 setUserData(fallbackData)
                                 if (typeof window !== 'undefined') {
-                                    const userStorageKey = `userData_${session?.user?.email || session?.user?.id || 'default'}`
+                                    const userStorageKey = `userData_${session?.user?.email || (session?.user as { id?: string })?.id || 'default'}`
                                     localStorage.setItem(userStorageKey, JSON.stringify(fallbackData))
                                 }
                             }
                         }
                     }
-                } catch (error) {
+                } catch {
                     if (session?.user) {
                         const fallbackData = {
-                            _id: session.user.email || session.user.id || 'temp-id',
+                            _id: session.user.email || (session.user as { id?: string }).id || 'temp-id',
                             name: session.user.name || '',
                             email: session.user.email || '',
                             phone: '',
-                            id: session.user.email || session.user.id || 'temp-id',
+                            id: session.user.email || (session.user as { id?: string }).id || 'temp-id',
                             role: session.user.role || 'user'
                         }
 
                         if (!hasCachedData) {
                             setUserData(fallbackData)
                             if (typeof window !== 'undefined') {
-                                const userStorageKey = `userData_${session?.user?.email || session?.user?.id || 'default'}`
+                                const userStorageKey = `userData_${session?.user?.email || (session?.user as { id?: string })?.id || 'default'}`
                                 localStorage.setItem(userStorageKey, JSON.stringify(fallbackData))
                             }
                         }
@@ -160,18 +160,18 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 }
             } else if (session?.user) {
                 const fallbackData = {
-                    _id: session.user.email || session.user.id || 'temp-id',
+                    _id: session.user.email || (session.user as { id?: string }).id || 'temp-id',
                     name: session.user.name || '',
                     email: session.user.email || '',
                     phone: '',
-                    id: session.user.email || session.user.id || 'temp-id',
+                    id: session.user.email || (session.user as { id?: string }).id || 'temp-id',
                     role: session.user.role || 'user'
                 }
 
                 if (!hasCachedData) {
                     setUserData(fallbackData)
                     if (typeof window !== 'undefined') {
-                        const userStorageKey = `userData_${session?.user?.email || session?.user?.id || 'default'}`
+                        const userStorageKey = `userData_${session?.user?.email || (session?.user as { id?: string })?.id || 'default'}`
                         localStorage.setItem(userStorageKey, JSON.stringify(fallbackData))
                     }
                 }
@@ -186,7 +186,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
             setUserData(null)
             // Clear all user-specific data when logging out (only on client-side)
             if (typeof window !== 'undefined') {
-                const userStorageKey = `userData_${session?.user?.email || session?.user?.id || 'default'}`
+                const userStorageKey = `userData_default`
                 localStorage.removeItem(userStorageKey)
                 localStorage.removeItem('sessionUpdate') // Clear session update data
             }
@@ -200,7 +200,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
         // Only access localStorage on client-side
         if (typeof window !== 'undefined') {
             // Cache the updated data in localStorage with user-specific key and timestamp
-            const userStorageKey = `userData_${session?.user?.email || session?.user?.id || 'default'}`
+            const userStorageKey = `userData_${session?.user?.email || (session?.user as { id?: string })?.id || 'default'}`
             const dataWithTimestamp = {
                 ...updatedData,
                 _lastUpdated: Date.now(),
@@ -210,7 +210,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
             console.log('💾 Updated user data cached:', dataWithTimestamp)
 
             // Also update session data for cross-component consistency
-            updateSessionData(updatedData)
+            updateSessionData(updatedData as unknown as Record<string, unknown>)
         }
     }
 

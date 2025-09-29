@@ -7,8 +7,45 @@ import { Calendar, Package, MapPin, CreditCard, User, Mail, Phone, Truck, CheckC
 import Loading from '@/app/loading'
 import Link from 'next/link'
 
+interface OrderItem {
+    _id: string
+    product?: {
+        _id: string
+        title: string
+        imageCover: string
+        brand?: { name: string }
+        category?: { name: string }
+    }
+    count: number
+    price: number
+}
+
+interface Order {
+    _id: string
+    createdAt: string
+    totalOrderPrice: number
+    count: number
+    isDelivered: boolean
+    isProcessing: boolean
+    isCanceled: boolean
+    isRefunded: boolean
+    user?: {
+        name: string
+        email: string
+    }
+    shippingAddress?: {
+        details: string
+        city: string
+        phone: string
+    }
+    paymentMethodType: string
+    cartItems?: OrderItem[]
+    items?: OrderItem[]
+    products?: OrderItem[]
+}
+
 export default function AllOrders() {
-    const [orders, setOrders] = useState<any[]>([])
+    const [orders, setOrders] = useState<Order[]>([])
     const [isLoading, setIsLoading] = useState(true)
 
     async function getUserOrders() {
@@ -43,7 +80,7 @@ export default function AllOrders() {
         getUserOrders()
     }, [])
 
-    const getOrderStatusBadge = (order: any) => {
+    const getOrderStatusBadge = (order: Order) => {
         if (order.isDelivered) {
             return <Badge variant="default" className="bg-green-100 text-green-800 border-green-200"><CheckCircle className="w-3 h-3 mr-1" />Delivered</Badge>
         } else if (order.isProcessing) {
@@ -87,7 +124,7 @@ export default function AllOrders() {
                 <div className="text-center">
                     <Package className="w-16 h-16 mx-auto text-muted-foreground mb-4" />
                     <h2 className="text-2xl font-bold mb-2">No Orders Found</h2>
-                    <p className="text-muted-foreground mb-6">You haven't placed any orders yet.</p>
+                    <p className="text-muted-foreground mb-6">You haven&apos;t placed any orders yet.</p>
                     <Link href="/products">
                         <Button>Start Shopping</Button>
                     </Link>
@@ -182,7 +219,7 @@ export default function AllOrders() {
                             <h4 className='font-medium text-sm text-muted-foreground mb-3'>Order Items</h4>
                             <div className='space-y-2'>
                                 {(order.cartItems || order.items || order.products) && Array.isArray(order.cartItems || order.items || order.products) ? (
-                                    (order.cartItems || order.items || order.products).map((item: any, index: number) => (
+                                    (order.cartItems || order.items || order.products)!.map((item: OrderItem, index: number) => (
                                         <div key={item._id || index} className='flex items-center gap-3 p-2 rounded-lg border bg-muted/30'>
                                             <img
                                                 src={item.product?.imageCover || '/placeholder.jpg'}

@@ -1,8 +1,6 @@
 "use client"
 import { ProductI } from '@/interfaces/product';
-import { Params } from 'next/dist/server/request/params'
 import React, { useEffect, useState, use } from 'react'
-import Image from 'next/image';
 import ProductSlider from '@/components/productSlider/page';
 import AddToCart from '@/components/addToCartBtn/page';
 

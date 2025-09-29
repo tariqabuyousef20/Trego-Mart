@@ -1,4 +1,3 @@
-import { CartResponse } from "@/interfaces";
 import { NextResponse } from "next/server";
 import { decode } from "next-auth/jwt";
 import { cookies } from "next/headers";

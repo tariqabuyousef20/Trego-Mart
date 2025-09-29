@@ -1,6 +1,6 @@
 "use client"
 import { WishlistResponse } from "@/interfaces";
-import { createContext, ReactNode, useEffect, useState } from "react";
+import { createContext, ReactNode, useEffect, useState, useCallback } from "react";
 import { useSession } from "next-auth/react";
 
 export const WishlistContext = createContext<{
@@ -26,9 +26,9 @@ export default function WishlistContextProvider({ children }: { children: ReactN
     const [isLoading, setIsLoading] = useState<boolean>(true)
     const { data: session, status } = useSession()
 
-    async function getWishlist() {
+    const getWishlist = useCallback(async () => {
         // Only fetch wishlist if user is authenticated
-        const authToken = (session as any)?.token || (session as any)?.user?.token || ''
+        const authToken = (session as { token?: string })?.token || (session as { user?: { token?: string } })?.user?.token || ''
         if (status !== 'authenticated' || !authToken) {
             setWishlistData(null);
             setIsLoading(false);
@@ -49,11 +49,11 @@ export default function WishlistContextProvider({ children }: { children: ReactN
             });
             const data: WishlistResponse & { statusMsg?: string; message?: string } = await response.json();
 
-            if (response.ok && !(data as any).statusMsg) {
+            if (response.ok && !(data as { statusMsg?: string }).statusMsg) {
                 setWishlistData(data);
             } else {
                 setWishlistData(null);
-                console.log('Wishlist fetch failed:', (data as any).message);
+                console.log('Wishlist fetch failed:', (data as { message?: string }).message);
             }
         } catch (error) {
             console.error('Error fetching wishlist:', error);
@@ -61,10 +61,10 @@ export default function WishlistContextProvider({ children }: { children: ReactN
         } finally {
             setIsLoading(false);
         }
-    }
+    }, [session, status])
 
     async function addToWishlist(productId: string) {
-        const authToken = (session as any)?.token || (session as any)?.user?.token || ''
+        const authToken = (session as { token?: string })?.token || (session as { user?: { token?: string } })?.user?.token || ''
         if (status !== 'authenticated' || !authToken) {
             console.log('User not authenticated, cannot add to wishlist');
             return;
@@ -93,7 +93,7 @@ export default function WishlistContextProvider({ children }: { children: ReactN
     }
 
     async function removeFromWishlist(productId: string) {
-        const authToken = (session as any)?.token || (session as any)?.user?.token || ''
+        const authToken = (session as { token?: string })?.token || (session as { user?: { token?: string } })?.user?.token || ''
         if (status !== 'authenticated' || !authToken) {
             console.log('User not authenticated, cannot remove from wishlist');
             return;
@@ -119,7 +119,7 @@ export default function WishlistContextProvider({ children }: { children: ReactN
 
     useEffect(() => {
         getWishlist();
-    }, [status]) // Re-run when authentication status changes
+    }, [status, getWishlist]) // Re-run when authentication status changes
 
     return <>
         <WishlistContext.Provider value={{ wishlistData, setWishlistData, isLoading, setIsLoading, getWishlist, addToWishlist, removeFromWishlist }}>

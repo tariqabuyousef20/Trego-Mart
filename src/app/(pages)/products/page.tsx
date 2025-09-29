@@ -1,10 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { ProductI } from '@/interfaces'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import Image from 'next/image'
-import { Button } from '@/components/ui/button'
-import { HeartIcon, ShoppingCartIcon } from 'lucide-react'
 import Link from 'next/link'
 import AddToCart from '@/components/addToCartBtn/page'
 

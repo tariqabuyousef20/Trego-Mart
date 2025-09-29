@@ -17,9 +17,9 @@ import { useRouter } from 'next/navigation'
 import { CartContext } from '../Context/CartContext'
 
 export default function Checkout({ cartId }: { cartId: string }) {
-    let detailsInput = useRef<HTMLInputElement | null>(null)
-    let cityInput = useRef<HTMLInputElement | null>(null)
-    let phoneInput = useRef<HTMLInputElement | null>(null)
+    const detailsInput = useRef<HTMLInputElement | null>(null)
+    const cityInput = useRef<HTMLInputElement | null>(null)
+    const phoneInput = useRef<HTMLInputElement | null>(null)
     const [isLoading, setIsLoading] = useState(false)
     const [isVisaLoading, setIsVisaLoading] = useState(false)
     const router = useRouter()

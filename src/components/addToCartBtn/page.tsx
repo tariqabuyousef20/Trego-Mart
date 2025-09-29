@@ -12,10 +12,10 @@ import { useRouter } from 'next/navigation'
 
 export default function AddToCart({ productId, product, hideWishlistIcon = false }: { productId: string, product?: ProductI, hideWishlistIcon?: boolean }) {
     const [isLoading, setIsLoading] = useState(false)
-    const { getCart, setCartData } = useContext(CartContext)
+    const { getCart } = useContext(CartContext)
     const { wishlistData, addToWishlist, removeFromWishlist } = useContext(WishlistContext)
     const session = useSession()
-    let router = useRouter();
+    const router = useRouter();
     async function addProductToCart() {
         if (session.status == 'authenticated') {
             setIsLoading(true)

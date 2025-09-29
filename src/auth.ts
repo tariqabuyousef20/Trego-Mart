@@ -1,4 +1,3 @@
-import Credentials from "next-auth/providers/credentials"
 import CredentialsProvider from "next-auth/providers/credentials"
 import { FailedLoginResponse, SuccessLoginResponse } from "@/interfaces"
 import { AuthOptions } from "next-auth"
@@ -63,8 +62,8 @@ export const authOptions: AuthOptions = {
         },
         session: ({ session, token }) => {
             // Keep user object clean per our declared typing and expose API token separately
-            session.user = token.user as any
-                ; (session as any).token = (token as any).token
+            session.user = token.user as { id: string; name: string; email: string; role: string }
+                ; (session as { token?: string }).token = (token as { token?: string }).token
 
             return session;
         }

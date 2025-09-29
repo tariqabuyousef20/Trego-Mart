@@ -373,11 +373,11 @@ export default function Profile() {
                     setUpdateFormOpen(false)
                 }}
                 userData={userData || {
-                    _id: session?.user?.id || 'temp-id',
+                    _id: (session?.user as { id?: string })?.id || 'temp-id',
                     name: session?.user?.name || '',
                     email: session?.user?.email || '',
                     phone: '',
-                    id: session?.user?.id || 'temp-id'
+                    id: (session?.user as { id?: string })?.id || 'temp-id'
                 }}
                 onUpdate={handleProfileUpdate}
             />

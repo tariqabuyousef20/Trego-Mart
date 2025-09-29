@@ -42,7 +42,7 @@ export default function Footer() {
                         <ul className='space-y-3'>
                             <li><Link href='/categories/6439d2d167d9aa4ca970649f' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Electronics</Link></li>
                             <li><Link href='/categories/6439d5b90049ad0b52b90048' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Men Fashion</Link></li>
-                            <li><Link href='/categories/6439d58a0049ad0b52b9003f' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Women's Fashion</Link></li>
+                            <li><Link href='/categories/6439d58a0049ad0b52b9003f' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Women&apos;s Fashion</Link></li>
                             <li><Link href='/categories/6439d2f467d9aa4ca97064a8' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Mobiles</Link></li>
                             <li><Link href='/categories/6439d3e067d9aa4ca97064c3' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Home</Link></li>
                         </ul>
@@ -64,7 +64,7 @@ export default function Footer() {
                     <div>
                         <h3 className='text-black font-bold text-sm mb-4'>ABOUT</h3>
                         <ul className='space-y-3'>
-                            <li><Link href='/products' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>About trego-mart</Link></li>
+                            <li><Link href='/products' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>About trego&apos;-mart</Link></li>
                             <li><Link href='/products' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Careers</Link></li>
                             <li><Link href='/products' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Press</Link></li>
                             <li><Link href='/products' className='text-gray-600 text-sm hover:text-black transition-colors duration-200'>Investor Relations</Link></li>

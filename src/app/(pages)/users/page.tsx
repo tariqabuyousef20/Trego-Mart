@@ -1,7 +1,6 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { UserI } from '@/interfaces'
-import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Search, User, Mail, Calendar } from 'lucide-react'
 import {
@@ -29,7 +28,7 @@ export default function Users() {
     const [searchKeyword, setSearchKeyword] = useState('')
     const [limit, setLimit] = useState(20)
     const [currentPage, setCurrentPage] = useState(1)
-    const [totalResults, setTotalResults] = useState(0)
+    const [, setTotalResults] = useState(0)
 
     const fetchAllUsers = async () => {
         try {
@@ -110,8 +109,8 @@ export default function Users() {
             pages.push(1)
 
             // Calculate start and end of middle range
-            let start = Math.max(2, currentPage - 1)
-            let end = Math.min(totalPages - 1, currentPage + 1)
+            const start = Math.max(2, currentPage - 1)
+            const end = Math.min(totalPages - 1, currentPage + 1)
 
             // Add ellipsis if there's a gap
             if (start > 2) {
@@ -191,7 +190,7 @@ export default function Users() {
                             </div>
                             {searchKeyword && (
                                 <p className='text-xs text-gray-500 mt-1'>
-                                    Showing {filteredUsers.length} users with emails containing "{searchKeyword}"
+                                    Showing {filteredUsers.length} users with emails containing &quot;{searchKeyword}&quot;
                                 </p>
                             )}
                         </div>
@@ -271,7 +270,7 @@ export default function Users() {
                             <h3 className='text-lg font-medium text-gray-900 mb-2'>No users found</h3>
                             <p className='text-gray-600'>
                                 {searchKeyword ?
-                                    `No users match your search for "${searchKeyword}". Try a different email address.` :
+                                    `No users match your search for &quot;${searchKeyword}&quot;. Try a different email address.` :
                                     'No users are available at the moment.'
                                 }
                             </p>

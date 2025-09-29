@@ -42,7 +42,7 @@ export async function GET() {
         console.log('Decoded token keys:', Object.keys(decoded || {}));
 
         // Extract the ecommerce API token from our NextAuth JWT
-        const ecommerceToken = (decoded as any)?.token as string | undefined;
+        const ecommerceToken = (decoded as { token?: string })?.token as string | undefined;
 
         // Decode the ecommerce JWT payload (no secret required to read payload)
         let userId: string | undefined = undefined;

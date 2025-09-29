@@ -1,5 +1,5 @@
 // Helper function to update session data manually
-export const updateSessionData = (updatedUserData: any) => {
+export const updateSessionData = (updatedUserData: Record<string, unknown>) => {
     // Try to update the session object if possible
     if (typeof window !== 'undefined') {
         // Store updated data in a way that can be accessed by components

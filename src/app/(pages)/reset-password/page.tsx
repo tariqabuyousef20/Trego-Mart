@@ -6,8 +6,7 @@ import { signOut } from 'next-auth/react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card } from '@/components/ui/card'
-import { Lock, Eye, EyeOff, ArrowLeft, Mail } from 'lucide-react'
-import Link from 'next/link'
+import { Lock, Eye, EyeOff, Mail } from 'lucide-react'
 
 export default function ResetPassword() {
     const router = useRouter()
@@ -23,24 +22,24 @@ export default function ResetPassword() {
     const [error, setError] = useState('')
     const [step, setStep] = useState(1) // 1: Send code, 2: Reset password
 
-    const validatePassword = (password: string) => {
-        const minLength = password.length >= 8
-        const hasUpperCase = /[A-Z]/.test(password)
-        const hasLowerCase = /[a-z]/.test(password)
-        const hasNumbers = /\d/.test(password)
-        const hasSpecialChar = /[@$!%*?&]/.test(password)
+    // const _validatePassword = (password: string) => {
+    //     const minLength = password.length >= 8
+    //     const hasUpperCase = /[A-Z]/.test(password)
+    //     const hasLowerCase = /[a-z]/.test(password)
+    //     const hasNumbers = /\d/.test(password)
+    //     const hasSpecialChar = /[@$!%*?&]/.test(password)
 
-        return {
-            isValid: minLength && hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChar,
-            errors: {
-                minLength: !minLength,
-                hasUpperCase: !hasUpperCase,
-                hasLowerCase: !hasLowerCase,
-                hasNumbers: !hasNumbers,
-                hasSpecialChar: !hasSpecialChar
-            }
-        }
-    }
+    //     return {
+    //         isValid: minLength && hasUpperCase && hasLowerCase && hasNumbers && hasSpecialChar,
+    //         errors: {
+    //             minLength: !minLength,
+    //             hasUpperCase: !hasUpperCase,
+    //             hasLowerCase: !hasLowerCase,
+    //             hasNumbers: !hasNumbers,
+    //             hasSpecialChar: !hasSpecialChar
+    //         }
+    //     }
+    // }
 
     const handleSendCode = async (e: React.FormEvent) => {
         e.preventDefault()
@@ -73,7 +72,7 @@ export default function ResetPassword() {
             } else {
                 setError(data.message || 'An error occurred, please try again')
             }
-        } catch (error) {
+        } catch {
             setError('Connection error occurred')
         } finally {
             setIsLoading(false)
@@ -150,7 +149,7 @@ export default function ResetPassword() {
             } else {
                 setError(data.message || 'Invalid reset code')
             }
-        } catch (error) {
+        } catch {
             setError('Connection error occurred')
         } finally {
             setIsLoading(false)

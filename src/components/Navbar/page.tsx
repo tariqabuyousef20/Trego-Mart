@@ -1,10 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu"
+import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuList } from "@/components/ui/navigation-menu"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Heart, ShoppingCart, User, Menu, X, LogOut, Settings, UserCircle, ShoppingBag, Star, Users } from "lucide-react"
+import { Heart, ShoppingCart, User, Menu, X, LogOut, UserCircle } from "lucide-react"
 import { Badge } from '../ui/badge'
 import React, { useContext, useState } from "react"
 import { CartContext } from "../Context/CartContext"
@@ -22,7 +22,7 @@ export default function Navbar() {
 
     // Listen for session updates
     React.useEffect(() => {
-        const handleSessionUpdate = (event: any) => {
+        const handleSessionUpdate = () => {
             // Force re-render by updating a dummy state
             // The UserContext will handle the actual data update
         }
@@ -37,9 +37,6 @@ export default function Navbar() {
         setIsMobileMenuOpen(!isMobileMenuOpen)
     }
 
-    const toggleUserMenu = () => {
-        setIsUserMenuOpen(!isUserMenuOpen)
-    }
 
     return (
         <nav className='bg-white shadow-lg sticky top-0 z-50'>

@@ -16,7 +16,7 @@ export default function Login() {
                 </div>
 
                 <p className="text-sm text-gray-600">
-                    Don't have an account?{' '}
+                    Don&apos;t have an account?{' '}
                     <a
                         href="/register"
                         className="font-medium text-indigo-600 hover:text-indigo-500 transition-colors duration-200"

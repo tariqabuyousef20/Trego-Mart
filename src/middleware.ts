@@ -12,7 +12,7 @@ export default async function middleware(req: NextRequest) {
         if (token) {
             return NextResponse.next()
         } else {
-            let redirectURL = new URL('/login', process.env.NEXTAUTH_URL)
+            const redirectURL = new URL('/login', process.env.NEXTAUTH_URL)
             redirectURL.searchParams.set('callback-url', req.nextUrl.pathname)
             return NextResponse.redirect(redirectURL)
         }
@@ -23,7 +23,7 @@ export default async function middleware(req: NextRequest) {
         } else {
             // Get callback URL from query params or default to home
             const callbackUrl = req.nextUrl.searchParams.get('callback-url') || '/';
-            let redirectURL = new URL(callbackUrl, process.env.NEXTAUTH_URL || req.nextUrl.origin)
+            const redirectURL = new URL(callbackUrl, process.env.NEXTAUTH_URL || req.nextUrl.origin)
             return NextResponse.redirect(redirectURL)
         }
     }

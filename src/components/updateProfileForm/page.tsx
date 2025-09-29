@@ -62,7 +62,7 @@ export default function UpdateProfileForm({ isOpen, onClose, userData, onUpdate 
 
         try {
             // Try different ways to get the token
-            const token = (session as any)?.token || session?.accessToken || session?.user?.accessToken
+            const token = (session as { token?: string })?.token
 
 
             if (!token) {
@@ -112,7 +112,7 @@ export default function UpdateProfileForm({ isOpen, onClose, userData, onUpdate 
             }
 
             // Only send fields that have been changed
-            const updateData: any = {}
+            const updateData: Record<string, string> = {}
 
             // Check name change
             if (formData.name.trim() !== (userData.name || '')) {

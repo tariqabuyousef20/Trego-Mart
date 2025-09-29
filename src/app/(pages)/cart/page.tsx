@@ -11,7 +11,7 @@ import Checkout from '@/components/checkout/checkout'
 export default function Cart() {
     const { cartData, removeFromCart, updateCartItemQuantity, clearCart, isLoading: cartLoading } = useContext(CartContext)
     const [isLoading, setIsLoading] = useState(false)
-    const { data: session, status } = useSession()
+    const { status } = useSession()
     const router = useRouter()
 
     // Debug logging
@@ -94,7 +94,7 @@ export default function Cart() {
                 <div className='bg-white rounded-lg shadow-sm border border-gray-200 p-8 max-w-md mx-4'>
                     <div className='text-center'>
                         <h2 className='text-2xl font-bold text-gray-900 mb-4'>Your cart is empty</h2>
-                        <p className='text-gray-600 mb-6'>Looks like you haven't added any items to your cart yet.</p>
+                        <p className='text-gray-600 mb-6'>Looks like you haven&apos;t added any items to your cart yet.</p>
                         <Button asChild className='w-full'>
                             <Link href='/products'>Start Shopping</Link>
                         </Button>
@@ -117,7 +117,7 @@ export default function Cart() {
                 <div className='grid grid-cols-1 lg:grid-cols-3 gap-8'>
                     {/* Cart Items */}
                     <div className='lg:col-span-2 space-y-4'>
-                        {cartData?.data?.products?.map((item, index) => {
+                        {cartData?.data?.products?.map((item) => {
                             console.log('Rendering cart item:', item);
                             return (
                                 <div key={item._id} className='bg-white rounded-lg shadow-sm border border-gray-200 p-4'>
