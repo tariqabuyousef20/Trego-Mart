@@ -12,7 +12,7 @@ export default async function middleware(req: NextRequest) {
         if (token) {
             return NextResponse.next()
         } else {
-            const redirectURL = new URL('/login', process.env.NEXTAUTH_URL)
+            const redirectURL = new URL('/login', process.env.NEXTAUTH_URL || req.nextUrl.origin)
             redirectURL.searchParams.set('callback-url', req.nextUrl.pathname)
             return NextResponse.redirect(redirectURL)
         }
