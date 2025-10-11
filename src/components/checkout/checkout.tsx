@@ -49,7 +49,7 @@ export default function Checkout({ cartId }: { cartId: string }) {
         setIsVisaLoading(true)
 
         try {
-            const response = await fetch(`/api/orders/checkout-session/${cartId}?url=http://localhost:3000`, {
+            const response = await fetch(`/api/orders/checkout-session/${cartId}?url=${window.location.origin}`, {
                 method: "POST",
                 headers: {
                     'Content-Type': 'application/json'
